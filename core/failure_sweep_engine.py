@@ -47,7 +47,7 @@ def run_failure_sweep(
 
             results.append({
                 "failure": failure_name,
-                "param": ", ".join([f"{k}={v}" for k, v in param_grid.items()]),
+                "param": val,
                 "risk_score": metrics["risk_score"],
                 "loss_ratio": metrics["loss_ratio"],
                 "avg_service": metrics["avg_service"],

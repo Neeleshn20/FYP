@@ -2,16 +2,13 @@ def detect_structural_failure(metrics):
 
     flags = []
 
-    # Concentration / imbalance
-    if metrics["overstock_ratio"] > 0.15:
-        flags.append("Inventory Concentration Risk")
+    if metrics["overstock_ratio"] > 0.12:
+        flags.append("Inventory Imbalance")
 
-    # Capital distortion
-    if metrics["capital_efficiency"] < 0.9:
+    if metrics["capital_efficiency"] < 0.92:
         flags.append("Capital Misallocation")
 
-    # Regime shift signal
-    if metrics["mape"] > 0.15:
+    if metrics["mape"] > 0.12:
         flags.append("Demand Regime Shift")
 
     return flags

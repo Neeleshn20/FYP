@@ -45,7 +45,7 @@ def evaluate_all_failures(
             "loss_ratio": failure_metrics["loss_ratio"],
             "service": failure_metrics["avg_service"],
             "severity": detection["severity"],
-            "silent": detection["silent_degradation"]
+            "silent": detection["silent"]
         })
 
     return results

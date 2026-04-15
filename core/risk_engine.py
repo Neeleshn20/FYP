@@ -1,15 +1,21 @@
 def compute_risk(metrics):
 
-    forecast_risk = min(metrics["MAPE"] / 0.5, 1)
-    volatility_risk = min(metrics["Allocation CV"] / 0.5, 1)
-    capital_risk = min((1 - metrics["Capital Efficiency"]) / 0.5, 1)
-    economic_risk = min(metrics["Loss Ratio"] / 0.3, 1)
+    forecast_risk = metrics["MAPE"]
+    volatility_risk = metrics["Allocation CV"]
+    capital_risk = 1 - metrics["Capital Efficiency"]
+    economic_risk = metrics["Loss Ratio"]
+
+    # Normalize safely
+    forecast_risk = min(forecast_risk, 1)
+    volatility_risk = min(volatility_risk, 1)
+    capital_risk = min(capital_risk, 1)
+    economic_risk = min(economic_risk, 1)
 
     risk_score = (
-        0.25 * forecast_risk +
+        0.3 * forecast_risk +
         0.25 * volatility_risk +
-        0.25 * capital_risk +
+        0.2 * capital_risk +
         0.25 * economic_risk
-    ) * 100
+    )
 
     return risk_score
