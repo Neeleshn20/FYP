@@ -254,6 +254,24 @@ with tab2:
 
     render_failure_summary(baseline_metrics, failure_metrics)
 
+    st.subheader("Service Level vs Time")
+
+    st.line_chart(
+        df_metrics.set_index("Date")["service_level"]
+    )
+
+    st.subheader("Allocation Volatility vs Time")
+
+    st.line_chart(
+        df_metrics.set_index("Date")["allocation_volatility"]
+    )
+
+    st.subheader("Cumulative Loss Curve")
+
+    st.line_chart(
+        df_metrics.set_index("Date")["cumulative_loss"]
+    )
+
 
 # =========================================================
 # PHASE 3 — SYSTEM DIAGNOSIS (FINAL VERSION)
@@ -287,7 +305,9 @@ with tab3:
     except Exception as e:
         st.error(f"Failure Sweep Error: {e}")
         st.stop()
+    results_df.to_csv("outputs/results.csv", index=False)
 
+    st.success("Results saved to outputs/results.csv")
     # ---------------- BASELINE ----------------
     _, base_metrics_raw = compute_phase1(
         apply_aggregation(filtered_base, view_mode),
